@@ -1,0 +1,9 @@
+#!/bin/bash
+# Launch RViz with the default config chosen by start.sh (RVIZ_CONFIG env var)
+source /opt/ros/noetic/setup.bash
+[ -f /root/catkin_ws/devel/setup.bash ] && source /root/catkin_ws/devel/setup.bash
+if [ -n "$RVIZ_CONFIG" ] && [ -f "$RVIZ_CONFIG" ]; then
+    exec gl-run rosrun rviz rviz -d "$RVIZ_CONFIG"
+else
+    exec gl-run rosrun rviz rviz
+fi

@@ -1,0 +1,9 @@
+#!/bin/bash
+# Run an OpenGL app on the GPU through VirtualGL; fall back to software rendering if no GPU.
+# VGL_DISPLAY defaults to "egl" (first EGL device = the GPU passed in via --device=/dev/dri).
+if compgen -G "/dev/dri/renderD*" >/dev/null && command -v vglrun >/dev/null; then
+    exec vglrun -d "${VGL_DISPLAY:-egl}" "$@"
+fi
+echo "gl-run: no GPU render node in /dev/dri, using software rendering" >&2
+export LIBGL_ALWAYS_SOFTWARE=1
+exec "$@"

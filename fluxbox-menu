@@ -4,7 +4,8 @@
     [separator]
     [submenu] (ROS Tools)
         [exec] (Start roscore) {terminator -e "roscore"}
-        [exec] (RViz) {terminator -e "rosrun rviz rviz"}
+        [exec] (RViz) {terminator -e "/usr/local/bin/rviz-default"}
+        [exec] (RQT) {terminator -e "rqt"}
         [exec] (RQT Graph) {terminator -e "rqt_graph"}
     [end]
     [separator]

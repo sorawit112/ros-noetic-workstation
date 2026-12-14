@@ -132,6 +132,12 @@ else
     echo "⚠️ Warning: Target rviz config file for AMR_TYPE '$AMR_TYPE' not found at '$TARGET_FILE'."
 fi
 
+# Default rviz config path inside the container (catkin_ws is mounted at /root/catkin_ws)
+RVIZ_CONFIG=""
+if [ -n "$TARGET_FILE" ]; then
+    RVIZ_CONFIG="/root/${TARGET_FILE}"
+fi
+
 # 3. Launch browser in the background after a short delay
 (
     echo "Waiting for GUI to initialize..."
@@ -156,7 +162,7 @@ docker run -it \
   --env-file .env \
   -e AMR_HOST_NAME="$AMR_HOST_NAME" \
   -e AMR_TYPE="$AMR_TYPE" \
-  -e LIBGL_ALWAYS_SOFTWARE=1 \
+  -e RVIZ_CONFIG="$RVIZ_CONFIG" \
   -e QT_X11_NO_MITSHM=1 \
   -v "$(pwd)/catkin_ws:/root/catkin_ws" \
   $IMAGE_NAME
